@@ -1,0 +1,13 @@
+body { font-family: system-ui, sans-serif; margin: 0; color: #222; }
+.menu { display: flex; gap: 1.5rem; align-items: center; padding: 1rem 2rem; background: #1f3a5f; }
+.menu a, .menu strong { color: #fff; text-decoration: none; }
+.conteudo { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+th, td { text-align: left; padding: .6rem; border-bottom: 1px solid #ddd; }
+form label { display: block; margin-bottom: 1rem; }
+form input, form select { display: block; width: 100%; max-width: 420px; padding: .5rem; margin-top: .25rem; }
+.btn { display: inline-block; padding: .4rem .8rem; border: 1px solid #1f3a5f; border-radius: 4px;
+       background: #fff; color: #1f3a5f; text-decoration: none; cursor: pointer; font-size: .9rem; }
+.btn-primary { background: #1f3a5f; color: #fff; }
+.btn-danger { border-color: #b3261e; color: #b3261e; }
+.erro { color: #b3261e; }
