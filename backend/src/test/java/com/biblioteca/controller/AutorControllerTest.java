@@ -69,4 +69,16 @@ class AutorControllerTest {
                 .andExpect(jsonPath("$[0].nome").value("Clarice Lispector"))
                 .andExpect(jsonPath("$[1].nome").value("Machado de Assis"));
     }
+    @Test
+    void deveAtualizarAutorComSucesso() throws Exception {
+        Autor existente = novoAutor(1L, "Machado");
+        when(autorRepository.findById(1L)).thenReturn(Optional.of(existente));
+        when(autorRepository.save(any(Autor.class))).thenAnswer(i -> i.getArgument(0));
+
+        mockMvc.perform(put("/api/autores/1")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(mapper.writeValueAsString(novoAutor(null, "Machado de Assis"))))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.nome").value("Machado de Assis"));
+    }
 }
